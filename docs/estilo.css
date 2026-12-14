@@ -1,4 +1,4 @@
-:root{--lila:#8680CD;--lila-osc:#5f59a8;--negro:#1d1d1f;--texto:#4a4a4a;--gris:#F4F4F4;--crema:#FDF0C3;--ouro:#E0B22D;--branco:#fff;
+:root{--lila:#6A63C1;--lila-osc:#5f59a8;--negro:#1d1d1f;--texto:#4a4a4a;--gris:#F4F4F4;--crema:#FDF0C3;--ouro:#927215;--branco:#fff;
 --fuente:"Nunito Sans",sans-serif;--titulos:"Nunito Sans",sans-serif;--ancho:1140px}
 *,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--fuente);color:var(--texto);background:#fff;font-size:17px;line-height:1.7}
