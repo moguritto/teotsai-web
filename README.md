@@ -39,7 +39,15 @@ y abre http://127.0.0.1:8000/ en el navegador. El servidor solo escucha en tu pr
 python3 pruebas/comprobar_web.py
 ```
 
-No necesita instalar nada. Revisa todas las páginas de `docs/`: HTML bien cerrado, `lang`, título, descripción, un único `<h1>`, enlaces, imágenes y anclas internas que existen, imágenes con `alt`, `width` y `height`, enlaces `target="_blank"` con `rel="noopener"`, `console.log` olvidados, CSS, `sitemap.xml`, `robots.txt` y `CNAME`. Termina con «0 problema(s)» si todo está bien.
+No necesita instalar nada. Revisa todas las páginas de `docs/`:
+
+- HTML bien cerrado, `lang`, título, descripción, viewport y un único `<h1>`.
+- Que cada párrafo está en el idioma que declara: gallego (`gl`) en la web y castellano (`es`) en los textos legales.
+- Enlaces, imágenes (también las de `srcset`) y anclas internas que existen; imágenes con `alt`, `width` y `height`; enlaces `target="_blank"` con `rel="noopener"`.
+- SEO: `canonical` correcta, etiquetas Open Graph (`og:*`) con imagen existente, datos estructurados (JSON-LD) válidos, títulos y descripciones sin repetir, la 404 con `noindex` y `sitemap.xml` con todas las páginas indexables y solo esas.
+- `console.log` olvidados, CSS, `robots.txt` y `CNAME`.
+
+Termina con «0 problema(s)» si todo está bien.
 
 Prueba en un navegador real (opcional; necesita Node.js y Playwright, `npm install playwright` y `npx playwright install chromium`):
 
@@ -48,7 +56,7 @@ node pruebas/navegador.mjs                     # solo comprueba
 node pruebas/navegador.mjs /tmp/capturas       # además guarda capturas
 ```
 
-Abre cada página en escritorio y en móvil y avisa de errores de consola, recursos que no cargan, desplazamiento horizontal y anclas rotas.
+Abre cada página a 1280 px (escritorio), 768 px (tableta), 375 y 360 px (móvil) y avisa de errores de consola, recursos que no cargan, desplazamiento horizontal, elementos que se salen de la pantalla, anclas rotas y títulos tapados por la cabecera fija.
 
 ## Cambiar un texto desde GitHub
 

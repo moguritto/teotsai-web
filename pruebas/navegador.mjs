@@ -5,9 +5,11 @@
 //     node pruebas/navegador.mjs /ruta/capturas  (además guarda capturas)
 //
 // Levanta un servidor local solo en 127.0.0.1 (puerto libre al azar), abre cada
-// página en escritorio y en móvil y comprueba: que carga sin errores de consola,
+// página en varios anchos y comprueba: que carga sin errores de consola,
 // que no falla ningún recurso propio, que no hay desplazamiento horizontal y que
-// los enlaces del menú llevan a anclas que existen. Los fallos de recursos
+// los enlaces del menú llevan a anclas que existen, que nada se sale por la
+// derecha y que la cabecera fija no tapa los títulos al saltar a una sección.
+// Anchos: 1280 (escritorio), 768 (tableta), 375 y 360 (móvil). Los fallos de recursos
 // externos (p. ej. Google Fonts sin red) solo se avisan.
 // Necesita Playwright (npm install playwright, o el que ya traiga el sistema).
 import { createServer } from "node:http";
@@ -50,8 +52,10 @@ const BASE = `http://127.0.0.1:${servidor.address().port}`;
 if (CAPTURAS) await mkdir(CAPTURAS, { recursive: true });
 const navegador = await chromium.launch();
 const formatos = [
-  { nombre: "escritorio", viewport: { width: 1280, height: 800 } },
-  { nombre: "movil", viewport: { width: 375, height: 740 }, isMobile: true, hasTouch: true },
+  { nombre: "escritorio-1280", viewport: { width: 1280, height: 800 } },
+  { nombre: "tableta-768", viewport: { width: 768, height: 1024 }, isMobile: true, hasTouch: true },
+  { nombre: "movil-375", viewport: { width: 375, height: 740 }, isMobile: true, hasTouch: true },
+  { nombre: "movil-360", viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true },
 ];
 let fallos = 0;
 const avisos = new Set();
@@ -83,6 +87,24 @@ for (const formato of formatos) {
         .filter((u) => !document.getElementById(decodeURIComponent(u.hash.slice(1))))
         .map((u) => u.hash),
     }));
+    const extra = await pagina.evaluate(async () => {
+      const fuera = [...document.querySelectorAll("body *")].filter((e) => {
+        const r = e.getBoundingClientRect();
+        return r.width > 0 && r.right > window.innerWidth + 1 && getComputedStyle(e).position !== "fixed";
+      }).map((e) => e.tagName.toLowerCase() + (e.className ? "." + e.className : "")).slice(0, 5);
+      const tapados = [];
+      const cabecera = document.querySelector("header");
+      for (const sec of document.querySelectorAll("main [id]")) {
+        sec.scrollIntoView({ behavior: "instant" });  // como al pulsar un enlace #ancla (respeta scroll-padding-top)
+        await new Promise((r) => requestAnimationFrame(() => r()));
+        const titulo = sec.querySelector("h1, h2");
+        if (titulo && cabecera && titulo.getBoundingClientRect().top < cabecera.getBoundingClientRect().bottom - 1) tapados.push(sec.id);
+      }
+      window.scrollTo(0, 0);
+      return { fuera, tapados };
+    });
+    for (const e of extra.fuera) errores.push(`elemento que se sale por la derecha: ${e}`);
+    for (const t of extra.tapados) errores.push(`el título de #${t} queda bajo la cabecera fija`);
     if (datos.ancho > datos.vista + 1) errores.push(`desplazamiento horizontal: ${datos.ancho}px > ${datos.vista}px`);
     for (const i of datos.imagenesRotas) errores.push(`imagen rota: ${i}`);
     for (const a of datos.anclas) errores.push(`ancla que no existe: ${a}`);
