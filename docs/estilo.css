@@ -56,6 +56,7 @@ footer strong{color:#fff}
 a:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
 .legal h1{font-family:var(--titulos);font-weight:300;font-size:40px;color:var(--negro)}
 .legal{padding:60px 0 80px}
+.aviso-borrador{background:var(--crema);border-left:4px solid var(--ouro);padding:14px 18px;margin:0 0 28px;color:var(--negro)}
 @media(max-width:900px){.dos,.lista-principios{grid-template-columns:1fr}.tarxetas{grid-template-columns:1fr}.irmans{grid-template-columns:1fr 1fr}
 .heroe h1{font-size:38px}.heroe{min-height:480px}.bloque{padding:58px 0}.bloque h2{font-size:30px}nav ul{gap:14px}html{scroll-padding-top:80px}}
 @media(max-width:560px){header .ancho{flex-direction:column;align-items:flex-start;padding-top:10px;padding-bottom:10px}.marca img{height:40px}
