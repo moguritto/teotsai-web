@@ -72,3 +72,7 @@ Abre cada página a 1280 px (escritorio), 768 px (tableta), 375 y 360 px (móvil
 
 1. Entra en `docs/img/`, pulsa **Add file → Upload files** («Añadir archivo → Subir archivos») y sube la imagen nueva (mejor en .webp o .jpg, de menos de 1600 px de ancho).
 2. Edita la página y cambia el nombre del archivo en `src="img/…"`. Si cambian las proporciones, actualiza también `width` y `height` con las medidas reales de la imagen. Pulsa **Commit changes**.
+
+## Publicar con el dominio propio
+
+Los pasos para apuntar teotsai.com a GitHub Pages desde IONOS (sin perder el correo) están en [`DESPLIEGUE.md`](DESPLIEGUE.md). Lo que queda por hacer, en [`PENDIENTE.md`](PENDIENTE.md).
