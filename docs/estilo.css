@@ -1,4 +1,7 @@
-:root{--lila:#8680CD;--lila-osc:#5f59a8;--negro:#1d1d1f;--texto:#4a4a4a;--gris:#F4F4F4;--crema:#FDF0C3;--ouro:#E0B22D;--branco:#fff;
+/* Nunito Sans (variable, pesos 300–800) servida desde la propia web. Licencia SIL OFL 1.1: fonts/OFL-Nunito-Sans.txt */
+@font-face{font-family:"Nunito Sans";font-style:normal;font-weight:300 800;font-stretch:100%;font-display:swap;src:url(fonts/nunito-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Nunito Sans";font-style:normal;font-weight:300 800;font-stretch:100%;font-display:swap;src:url(fonts/nunito-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{--lila:#6A63C1;--lila-osc:#5f59a8;--negro:#1d1d1f;--texto:#4a4a4a;--gris:#F4F4F4;--crema:#FDF0C3;--ouro:#927215;--branco:#fff;
 --fuente:"Nunito Sans",sans-serif;--titulos:"Nunito Sans",sans-serif;--ancho:1140px}
 *,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--fuente);color:var(--texto);background:#fff;font-size:17px;line-height:1.7}
@@ -53,6 +56,7 @@ footer strong{color:#fff}
 a:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
 .legal h1{font-family:var(--titulos);font-weight:300;font-size:40px;color:var(--negro)}
 .legal{padding:60px 0 80px}
+.aviso-borrador{background:var(--crema);border-left:4px solid var(--ouro);padding:14px 18px;margin:0 0 28px;color:var(--negro)}
 @media(max-width:900px){.dos,.lista-principios{grid-template-columns:1fr}.tarxetas{grid-template-columns:1fr}.irmans{grid-template-columns:1fr 1fr}
 .heroe h1{font-size:38px}.heroe{min-height:480px}.bloque{padding:58px 0}.bloque h2{font-size:30px}nav ul{gap:14px}html{scroll-padding-top:80px}}
 @media(max-width:560px){header .ancho{flex-direction:column;align-items:flex-start;padding-top:10px;padding-bottom:10px}.marca img{height:40px}
