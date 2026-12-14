@@ -16,6 +16,7 @@ docs/                      ← la web publicada
   gemini/, deepmind/       redirecciones a la portada desde direcciones antiguas
   estilo.css               estilos de todas las páginas (colores y letras en el bloque :root)
   img/                     imágenes
+  fonts/                   letra Nunito Sans (woff2) servida desde la propia web, con su licencia SIL OFL
   sitemap.xml, robots.txt, CNAME, .nojekyll
 pruebas/                   comprobaciones automáticas (ver abajo)
 _OLD/                      archivos que ya no se usan (herramientas de la migración); no ejecutarlos
