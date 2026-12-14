@@ -46,6 +46,11 @@ nav a:hover{color:var(--negro)}
 footer{background:var(--negro);color:#bbb;font-size:14.5px;padding:44px 0}
 footer .ancho{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer a{color:#ddd;text-decoration:none}footer a:hover{color:#fff}
+footer strong{color:#fff}
+.lista-principios.unha-columna{grid-template-columns:1fr}
+.saltar{position:absolute;left:12px;top:-60px;z-index:20;background:var(--negro);color:#fff;padding:10px 16px;border-radius:4px;text-decoration:none}
+.saltar:focus{top:12px}
+a:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
 .legal h1{font-family:var(--titulos);font-weight:300;font-size:40px;color:var(--negro)}
 .legal{padding:60px 0 80px}
 @media(max-width:900px){.dos,.lista-principios{grid-template-columns:1fr}.tarxetas{grid-template-columns:1fr}.irmans{grid-template-columns:1fr 1fr}
