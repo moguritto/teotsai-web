@@ -46,9 +46,14 @@ nav a:hover{color:var(--negro)}
 footer{background:var(--negro);color:#bbb;font-size:14.5px;padding:44px 0}
 footer .ancho{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer a{color:#ddd;text-decoration:none}footer a:hover{color:#fff}
+footer strong{color:#fff}
+.lista-principios.unha-columna{grid-template-columns:1fr}
+.saltar{position:absolute;left:12px;top:-60px;z-index:20;background:var(--negro);color:#fff;padding:10px 16px;border-radius:4px;text-decoration:none}
+.saltar:focus{top:12px}
+a:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
 .legal h1{font-family:var(--titulos);font-weight:300;font-size:40px;color:var(--negro)}
 .legal{padding:60px 0 80px}
 @media(max-width:900px){.dos,.lista-principios{grid-template-columns:1fr}.tarxetas{grid-template-columns:1fr}.irmans{grid-template-columns:1fr 1fr}
-.heroe h1{font-size:38px}.heroe{min-height:480px}.bloque{padding:58px 0}.bloque h2{font-size:30px}nav ul{gap:14px}}
+.heroe h1{font-size:38px}.heroe{min-height:480px}.bloque{padding:58px 0}.bloque h2{font-size:30px}nav ul{gap:14px}html{scroll-padding-top:80px}}
 @media(max-width:560px){header .ancho{flex-direction:column;align-items:flex-start;padding-top:10px;padding-bottom:10px}.marca img{height:40px}
-.irmans{grid-template-columns:1fr}.cita{font-size:21px}.heroe p{font-size:18px}}
+.irmans{grid-template-columns:1fr}.cita{font-size:21px}.heroe p{font-size:18px}html{scroll-padding-top:150px}}
